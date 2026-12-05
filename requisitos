@@ -1,0 +1,7 @@
+Cadastro: nome, senha, e-mail, cpf, numero, e cep. login: Usuario faz o login no sistema. -> opções: locação, verificar Carros, carros alocados, quem somos. exit.
+
+locaçao -> mostra as categorias de carros e seus valores e caracteristicas
+verificar carros -> verifica quais carros estão em determinado catalogo -> trás, também, apenas aqueles disponiveis
+carros alocados -> trás todos os carros ja alocado por esse atual cliente.
+quem somos -> apresenta a empresa
+exit -> sai do programa
