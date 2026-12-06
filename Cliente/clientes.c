@@ -17,6 +17,8 @@ void cadastrarCliente(){
     scanf(" %[^\n]", c.nome);
     printf("Digite o seu e-mail");
     scanf(" %[^\n]", c.email);
+    printf("Digite seu endereço completo");
+    scanf(" %[^\n]", c.endereco);
     printf("Digite o seu cpf");
     scanf("%d", &c.cpf);
     printf("Digite sua senha de acesso");
@@ -24,6 +26,7 @@ void cadastrarCliente(){
 
     fprintf(arqClientess, "%s\n", c.nome);
     fprintf(arqClientess, "%s\n", c.email);
+    fprintf(arqClientess, "%s\n", c.endereco);
     fprintf(arqClientess, "%d\n", c.cpf);
     fprintf(arqClientess, "%d\n", c.senha);
 
@@ -40,6 +43,7 @@ void listarCliente(){
         fscanf(arqClientess, " %[^\n]", c.email);
         fscanf(arqClientess, "%d", &c.senha);
         fscanf(arqClientess, "%d", &c.cpf);
+        fscanf(arqClientess, "%s", c.endereco);
         clientesListas[ctr] = c;
         ctr++;
     }   
@@ -50,7 +54,8 @@ void listarCliente(){
         printf("Nome:  %s", clientesListas[i].nome);
         printf(" | Email: %s", clientesListas[i].email);
         printf(" | CPF:   %d", clientesListas[i].cpf);
-        printf(" | Senha: %d\n", clientesListas[i].senha);
+        printf(" | Senha: %d", clientesListas[i].senha);
+        printf(" | Endereço: %s\n", clientesListas[i].endereco);
         printf("---------------------------\n");
     }
 }

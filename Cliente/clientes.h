@@ -5,14 +5,19 @@
 typedef struct clientes{
     char nome[TAM];
     char email[TAM];
+    char endereco[TAM];
+    char status[TAM];
     int senha;
     int cpf;
     int codCliente;
 }clientes;
 
 void cadastrarCliente();
-void listarCliente();
-void criarArquivoCliente();
+//void listarCliente();
+//void criarArquivoCliente();
+//void inativarCliente();
+//void excluirArquivoCliente();
+//void clientesExcluidos()
 
 
 
