@@ -3,8 +3,9 @@
 #define CLIENTES_H
 #include <stdio.h>
 
+
 void criarArquivoCliente(){
-    FILE *arqClientess = fopen("listaClientess.txt", "w");
+    FILE *arqClientess = fopen("Dados/listaClientess.txt", "w");
     if(arqClientess != NULL){
         fclose(arqClientess);
     }
@@ -12,7 +13,7 @@ void criarArquivoCliente(){
 
 void cadastrarCliente(){
     clientes c;
-    FILE *arqClientess = fopen("listaClientess.txt", "a");
+    FILE *arqClientess = fopen("Dados/listaClientess.txt", "a");
     printf("Digite o seu nome");
     scanf(" %[^\n]", c.nome);
     printf("Digite o seu e-mail");
@@ -24,10 +25,10 @@ void cadastrarCliente(){
     printf("Digite sua senha de acesso");
     scanf("%d", &c.senha);
 
-    fprintf(arqClientess, "%s\n", c.nome);
-    fprintf(arqClientess, "%s\n", c.email);
-    fprintf(arqClientess, "%s\n", c.endereco);
-    fprintf(arqClientess, "%d\n", c.cpf);
+    fprintf(arqClientess, "%s |", c.nome);
+    fprintf(arqClientess, "%s |", c.email);
+    fprintf(arqClientess, "%s |", c.endereco);
+    fprintf(arqClientess, "%d |", c.cpf);
     fprintf(arqClientess, "%d\n", c.senha);
 
     fclose(arqClientess);
@@ -35,7 +36,7 @@ void cadastrarCliente(){
 void listarCliente(){
     clientes clientesListas[100];
    
-    FILE *arqClientess = fopen("listaClientess.txt", "r");
+    FILE *arqClientess = fopen("Dados/listaClientess.txt", "r");
     clientes c;
     int ctr = 0;
     while(fscanf(arqClientess, " %[^\n]", c.nome) !=EOF){

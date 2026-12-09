@@ -2,6 +2,7 @@
 #define CLIENTES_H
 #define TAM 100
 
+
 typedef struct clientes{
     char nome[TAM];
     char email[TAM];
