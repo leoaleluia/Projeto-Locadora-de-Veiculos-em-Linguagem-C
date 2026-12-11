@@ -60,6 +60,4 @@
   "code-runner.executorMap": {
     "c": "cd $dir && gcc *.c */*.c -o $fileNameWithoutExt.exe && $dir$fileNameWithoutExt.exe"
   }
-
-
 }
