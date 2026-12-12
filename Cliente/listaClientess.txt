@@ -1,13 +1,5 @@
-leonardo
-aleluia
-5445
-55454
-leo2
-lalksksld
-656565
-54545454
-leo
-aleluia
-rua blvd
-68087
-505
+mapa -> cliente:  login: opções: verificar status de locação, visualizar carros e carros disponiveis, alugar, devolver, excluir conta.
+
+mapa -> (acesso de modificação apenas por administradores) Carros: Carros na oficina; Carros Com sinistro ("lista de carros excluidos"); 
+
+mapa -> Adminitrador: cadastrarAdm, opções: excluir carro,  cadastrarCarros, adcionar carro na oficina e sinistros

@@ -14,6 +14,8 @@ typedef struct clientes{
 }clientes;
 
 void cadastrarCliente();
+void loginCliente();
+
 //void listarCliente();
 //void criarArquivoCliente();
 //void inativarCliente();
