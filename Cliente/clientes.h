@@ -1,4 +1,4 @@
-#ifndef CLIENTES_h
+#ifndef CLIENTES_H
 #define CLIENTES_H
 #define TAM 100
 

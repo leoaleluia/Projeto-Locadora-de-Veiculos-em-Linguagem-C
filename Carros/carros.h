@@ -14,6 +14,8 @@ typedef struct carro{
 }carro;
 
 void cadastrarCarro();
+void cadastrarManutencao();
+void cadastrarRetifica();
 void criarArquivo();
 
 
