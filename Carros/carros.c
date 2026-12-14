@@ -1,35 +1,24 @@
-
 #include <stdio.h>
 #include "carros.h"
 #include <string.h>
 
-
-
-void criarArquivo(){
-    FILE *arqCarros = fopen("Dados/carrosRatch/dadosCarros.txt", "w");
-    if(arqCarros == NULL){
-        printf("erro na leitura de dados");
-        fclose(arqCarros);
-    }
-}
 void cadastrarCarro(){
     carro c;
     FILE *arqCarros = NULL;
     int ctr = 0;
-    int ctr2 = 1;
     int num;
     while(ctr == 0){
 
         printf("Digite o numero referente ao modelo do carro (1-SEDAN/ 2-HATCH / 3-SUV / 4-LUXO)"); 
         scanf("%d", &num);
-        while(num > 5){ //verificando a entrada de dados
+        while(num < 1 || num > 4){ //verificando e validando a entrada de dados
             printf("digite 1-sedan; 2-Hatch; 3-Suv; 4-luxo");
             scanf("%d", &num);
         }
         switch (num){
         case  1:
             arqCarros = fopen("Dados/dadosCarros/dadosCarrosSedan.txt", "a");
-            strcpy(c.modelo, "sedan");
+            strcpy(c.modelo, "sedan"); //adicionando o nome usando strcpy
             break;
         case 2:
             arqCarros = fopen("Dados/dadosCarros/dadosCarrosHatch.txt", "a");
@@ -38,13 +27,18 @@ void cadastrarCarro(){
         case 3:
             arqCarros = fopen("Dados/dadosCarros/dadosCarrosSUV.txt", "a");
             strcpy(c.modelo, "SUV");
-            break;;
+            break;
         case 4:
             arqCarros = fopen("Dados/dadosCarros/dadosCarrosLuxo.txt", "a");
             strcpy(c.modelo, "Luxo");
             break;
         default:
+            printf("Não identificado");
             break;
+        }
+        if(arqCarros == NULL){
+            printf("Erro ao abrir o arquivo");
+            return;
         }
         printf("Digite a marca do carro");
         scanf(" %[^\n]", c.marca);
@@ -57,16 +51,9 @@ void cadastrarCarro(){
         printf("Digite a km total do carro");
         scanf("%d", &c.quilometragem);
 
-
-        if(arqCarros != NULL){
-            fprintf(arqCarros, "Nome: %s |", c.nome);
-            fprintf(arqCarros, "Marca: %s |", c.marca);
-            fprintf(arqCarros, "Modelo: %s |", c.modelo);
-            fprintf(arqCarros, "Ano: %d |", c.ano);
-            fprintf(arqCarros, "Chassi: %d |", c.chassi);
-            fprintf(arqCarros, "Quilometragem: %d \n",  c.quilometragem);
-            fclose(arqCarros);
-        }
+        fprintf(arqCarros, "Nome: %s | Marca: %s | Modelo: %s | Ano: %d | Chassi: %d |Quilometragem: %d\n", c.nome, c.marca, c.modelo, c.ano, c.chassi, c.quilometragem );
+        fclose(arqCarros); 
+        
         printf("Deseja cadastrar mais alguem? 0 sim 1 não");
         scanf("%d", &ctr);   
     }

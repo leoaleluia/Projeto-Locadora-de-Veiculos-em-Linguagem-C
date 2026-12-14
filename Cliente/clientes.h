@@ -8,8 +8,8 @@ typedef struct clientes{
     char email[TAM];
     char endereco[TAM];
     char status[TAM];
+    char cpf[TAM];
     int senha;
-    int cpf;
     int codCliente;
 }clientes;
 
