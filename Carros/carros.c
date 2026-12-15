@@ -11,10 +11,6 @@ void cadastrarCarro(){
 
         printf("Digite o numero referente ao modelo do carro (1-SEDAN/ 2-HATCH / 3-SUV / 4-LUXO)"); 
         scanf("%d", &num);
-        while(num < 1 || num > 4){ //verificando e validando a entrada de dados
-            printf("digite 1-sedan; 2-Hatch; 3-Suv; 4-luxo");
-            scanf("%d", &num);
-        }
         switch (num){
         case  1:
             arqCarros = fopen("Dados/dadosCarros/dadosCarrosSedan.txt", "a");
@@ -34,7 +30,7 @@ void cadastrarCarro(){
             break;
         default:
             printf("Não identificado");
-            break;
+            continue;
         }
         if(arqCarros == NULL){
             printf("Erro ao abrir o arquivo");
@@ -53,7 +49,7 @@ void cadastrarCarro(){
 
         fprintf(arqCarros, "Nome: %s | Marca: %s | Modelo: %s | Ano: %d | Chassi: %d |Quilometragem: %d\n", c.nome, c.marca, c.modelo, c.ano, c.chassi, c.quilometragem );
         fclose(arqCarros); 
-        
+
         printf("Deseja cadastrar mais alguem? 0 sim 1 não");
         scanf("%d", &ctr);   
     }

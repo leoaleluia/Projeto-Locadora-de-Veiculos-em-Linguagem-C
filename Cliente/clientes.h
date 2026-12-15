@@ -13,6 +13,15 @@ typedef struct clientes{
     int codCliente;
 }clientes;
 
+typedef struct noCliente{
+    clientes dados;
+    struct noCliente *prox;
+}noCliente;
+
+
+noCliente* criarNo(noCliente *inicio);
+void inserirInicio(noCliente **inicio, clientes c);
+void inserirInicio();
 void cadastrarCliente();
 void loginCliente();
 
@@ -21,13 +30,6 @@ void loginCliente();
 //void inativarCliente();
 //void excluirArquivoCliente();
 //void clientesExcluidos()
-
-
-
-
-
-
-
 
 
 

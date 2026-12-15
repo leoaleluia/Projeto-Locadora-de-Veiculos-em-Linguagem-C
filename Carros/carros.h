@@ -10,7 +10,9 @@ typedef struct carro{
     int ano;
     int quilometragem;
     int status;
-
+    struct carro *prox;
+    
+    
 }carro;
 
 void cadastrarCarro();
