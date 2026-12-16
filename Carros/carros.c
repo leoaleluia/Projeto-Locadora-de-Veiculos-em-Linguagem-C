@@ -53,5 +53,5 @@ void cadastrarCarro(){
         printf("Deseja cadastrar mais alguem? 0 sim 1 não");
         scanf("%d", &ctr);   
     }
-}
+}   
 

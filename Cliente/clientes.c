@@ -1,7 +1,8 @@
 #include <stdio.h>
-#include "clientes.h"
+#include <stdlib.h>
+#include <string.h>
 #include "../Carros/carros.h" //O arquivo está com "../", pois todo include "c" começa a procurar os arquivos na pasta raiz do mesmo, ou seja, dentro de cliente, ao não achar carros na pasta, ele precisou sair da pasta atual cliente e ir para carros
-
+#include "clientes.h"
 
 void cadastrarCliente(){
     clientes c;
@@ -11,18 +12,28 @@ void cadastrarCliente(){
         return;
     }
 
-    printf("Digite o seu nome");
-    scanf(" %[^\n]", c.nome);
-    printf("Digite o seu e-mail");
-    scanf(" %[^\n]", c.email);
-    printf("Digite seu endereço completo");
-    scanf(" %[^\n]", c.endereco);
-    printf("Digite o seu cpf");
-    scanf(" %[^\n]", c.cpf);
-    printf("Digite sua senha de acesso");
-    scanf("%d", &c.senha);
+    int ctr = 0;
 
-    fprintf(arqClientess, "Nome: %s | Email: %s | Endereço: %s | CPF: %s | Senha: %d\n", c.nome, c.email, c.endereco, c.cpf, c.senha);
+    while(ctr == 0){
+        printf("Digite o seu nome");
+        scanf(" %[^\n]", c.nome);
+        printf("Digite o seu e-mail");
+        scanf(" %[^\n]", c.email);
+        printf("Digite seu endereço completo");
+        scanf(" %[^\n]", c.endereco);
+        printf("Digite o seu cpf");
+        scanf(" %[^\n]", c.cpf);
+        printf("Digite sua senha de acesso");
+        scanf("%d", &c.senha);
+        strcpy(c.status, "Ativo");
+        c.codCliente++;
+        
+        fprintf(arqClientess, "Nome: %s | Email: %s | Endereço: %s | CPF: %s | Status: %s | Senha: %d | Codigo: %d\n", c.nome, c.email, c.endereco, c.cpf, c.status, c.senha, c.codCliente);
+
+        printf("Deseja cadastrar mais alguem? [0] = Sim / [1] = Não");
+        scanf("%d", &ctr);
+
+    }
   
     fclose(arqClientess);
 }
@@ -46,53 +57,53 @@ void inserirInicio(noCliente **inicio, clientes c){
 
 
 void listarCarros(){
-    FILE *arqCarro = fopen("Dados/dadosCarros/dadosCarrosSUS.txt", "r");
+    FILE *arqCarro = fopen("Dados/dadosCarros/dadosCarrosSUV.txt", "r");
     carro c; 
     if(arqCarro == NULL){
         printf("erro ao abrir o arquivo");
         return;
     }
 
-    while(fscanf(arqCarro, " %[^\n]", c.nome )){
+    while(fscanf(arqCarro, " %[^\n]", c.nome ) != EOF){
         fscanf(arqCarro, " %[^\n]", c.marca);
         fscanf(arqCarro, " %[^\n]", c.modelo);
-        fscanf(arqCarro, " %d", c.ano);
-        fscanf(arqCarro, " %d", c.chassi);
-        fscanf(arqCarro, " %d", c.quilometragem);
-        fscanf(arqCarro, " %d", c.status);        
+        fscanf(arqCarro, " %d", &c.ano);
+        fscanf(arqCarro, " %d", &c.chassi);
+        fscanf(arqCarro, " %d", &c.quilometragem);
+        fscanf(arqCarro, " %d", &c.status);        
 
     }
+    fclose(arqCarro);
 }
 void listarCliente(){
-    clientes clientesListas[100];
    
     FILE *arqClientess = fopen("Dados/clientesCadastrados/listaClientes.txt", "r");
-    clientes c;
+    
     if(arqClientess == NULL){
         printf("Erro ao abrir o arquivo");
         return;
     }
     noCliente  *todoClientes = NULL;
-    int ctr = 0;
-    while(fscanf(arqClientess, " %[^\n]", c.nome) !=EOF){
-        
-        fscanf(arqClientess, " %[^\n]", c.email);
-        fscanf(arqClientess, "%d", &c.senha);
-        fscanf(arqClientess, " %[^\n]", &c.cpf);
-        fscanf(arqClientess, " %[^\n]", c.endereco);
-        
+    clientes c;
+    
+  
+  while (fscanf(arqClientess,
+              "Nome: %[^|] | Email: %[^|] | Endereço: %[^|] | CPF: %[^|] | Status: %[^|] | Senha: %d | Codigo: %d\n",
+              c.nome, c.email, c.endereco, c.cpf, c.status, &c.senha, &c.codCliente) == 7){
         inserirInicio(&todoClientes, c);
-    }   
+    }
 
     fclose(arqClientess);
-
-    for (int i = 0; i < ctr; i++) {
-        printf("Nome:  %s", clientesListas[i].nome);
-        printf(" | Email: %s", clientesListas[i].email);
-        printf(" | CPF:   %s", clientesListas[i].cpf);
-        printf(" | Senha: %d", clientesListas[i].senha);
-        printf(" | Endereço: %s\n", clientesListas[i].endereco);
-        printf("---------------------------\n");
+    
+    noCliente *novo = todoClientes;
+    while(novo != NULL){
+        printf("Nome: %s | E-mail: %s | Endereço: %s | CPF: %s | Codigo: %d\n", 
+               novo->dados.nome, novo->dados.email, novo->dados.endereco, novo->dados.cpf, 
+               novo->dados.codCliente);
+        novo = novo->prox;
+        printf("1\n");
     }
 }
 
+  
+    

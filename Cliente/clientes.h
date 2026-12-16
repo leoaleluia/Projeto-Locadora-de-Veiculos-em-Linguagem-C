@@ -21,9 +21,11 @@ typedef struct noCliente{
 
 noCliente* criarNo(noCliente *inicio);
 void inserirInicio(noCliente **inicio, clientes c);
-void inserirInicio();
+void listarCliente();
+//void exibirCliente(noCliente *lista);
 void cadastrarCliente();
 void loginCliente();
+
 
 //void listarCliente();
 //void criarArquivoCliente();
