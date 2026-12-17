@@ -32,7 +32,6 @@ void cadastrarCliente(){
 
         printf("Deseja cadastrar mais alguem? [0] = Sim / [1] = Não");
         scanf("%d", &ctr);
-
     }
   
     fclose(arqClientess);
@@ -55,27 +54,7 @@ void inserirInicio(noCliente **inicio, clientes c){
     }
 }
 
-
-void listarCarros(){
-    FILE *arqCarro = fopen("Dados/dadosCarros/dadosCarrosSUV.txt", "r");
-    carro c; 
-    if(arqCarro == NULL){
-        printf("erro ao abrir o arquivo");
-        return;
-    }
-
-    while(fscanf(arqCarro, " %[^\n]", c.nome ) != EOF){
-        fscanf(arqCarro, " %[^\n]", c.marca);
-        fscanf(arqCarro, " %[^\n]", c.modelo);
-        fscanf(arqCarro, " %d", &c.ano);
-        fscanf(arqCarro, " %d", &c.chassi);
-        fscanf(arqCarro, " %d", &c.quilometragem);
-        fscanf(arqCarro, " %d", &c.status);        
-
-    }
-    fclose(arqCarro);
-}
-void listarCliente(){
+void listarCliente(){ //acesso autorizado apenas para admin
    
     FILE *arqClientess = fopen("Dados/clientesCadastrados/listaClientes.txt", "r");
     
@@ -101,7 +80,6 @@ void listarCliente(){
                novo->dados.nome, novo->dados.email, novo->dados.endereco, novo->dados.cpf, 
                novo->dados.codCliente);
         novo = novo->prox;
-        printf("1\n");
     }
 }
 

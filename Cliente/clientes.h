@@ -21,10 +21,10 @@ typedef struct noCliente{
 
 noCliente* criarNo(noCliente *inicio);
 void inserirInicio(noCliente **inicio, clientes c);
-void listarCliente();
+void listarCliente(); //Acesso admin
 //void exibirCliente(noCliente *lista);
-void cadastrarCliente();
-void loginCliente();
+void cadastrarCliente(); //Acesso cliente
+void loginCliente(); //Acesso cliente -> Acesso: alugar carro / verificar carros: verificar Status de carro e conta / total de alugueis 
 
 
 //void listarCliente();
