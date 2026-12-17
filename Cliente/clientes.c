@@ -4,6 +4,15 @@
 #include "../Carros/carros.h" //O arquivo está com "../", pois todo include "c" começa a procurar os arquivos na pasta raiz do mesmo, ou seja, dentro de cliente, ao não achar carros na pasta, ele precisou sair da pasta atual cliente e ir para carros
 #include "clientes.h"
 
+void liberarLista(noCliente *inicio){
+    noCliente *atual = inicio;
+    while(atual != NULL){
+        noCliente *prox =  atual->prox;
+        free(atual);
+        atual = prox;
+    }
+}
+
 void cadastrarCliente(){
     clientes c;
     FILE *arqClientess = fopen("Dados/clientesCadastrados/listaClientes.txt", "a");
@@ -15,18 +24,19 @@ void cadastrarCliente(){
     int ctr = 0;
 
     while(ctr == 0){
-        printf("Digite o seu nome");
+        printf("Digite o seu nome: ");
         scanf(" %[^\n]", c.nome);
-        printf("Digite o seu e-mail");
+        printf("Digite o seu e-mail: ");
         scanf(" %[^\n]", c.email);
-        printf("Digite seu endereço completo");
+        printf("Digite seu endereço completo: ");
         scanf(" %[^\n]", c.endereco);
-        printf("Digite o seu cpf");
+        printf("Digite o seu cpf: ");
         scanf(" %[^\n]", c.cpf);
-        printf("Digite sua senha de acesso");
+        printf("Digite sua senha de acesso: ");
         scanf("%d", &c.senha);
-        strcpy(c.status, "Ativo");
-        c.codCliente++;
+        printf("Digite o código do cliente: ");
+        scanf("%d", &c.codCliente);
+        strcpy(c.status, "Ativo: ");
         
         fprintf(arqClientess, "Nome: %s | Email: %s | Endereço: %s | CPF: %s | Status: %s | Senha: %d | Codigo: %d\n", c.nome, c.email, c.endereco, c.cpf, c.status, c.senha, c.codCliente);
 
@@ -81,6 +91,8 @@ void listarCliente(){ //acesso autorizado apenas para admin
                novo->dados.codCliente);
         novo = novo->prox;
     }
+
+    liberarLista(todoClientes);
 }
 
   
