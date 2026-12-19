@@ -94,5 +94,42 @@ void listarCliente(){ //acesso autorizado apenas para admin
     liberarLista(todoClientes);
 }
 
+
+noCliente* chamarCliente(){
+    FILE *arq = fopen("Dados/clientesCadastrados/listaCliente.txt", "r");
+    if(arq == NULL){
+        printf("erro ao abrir o arquivo");
+        return NULL;
+    }
+
+    noCliente *todoClientes = NULL;
+    clientes c;
+    while (fscanf(arq, " %[^\n]", c.nome) != EOF) {
+        fscanf(arq, " %[^\n]", c.email);
+        fscanf(arq, "%d", &c.senha);
+        fscanf(arq, " %[^\n]", c.cpf);
+        fscanf(arq, " %[^\n]", c.endereco);
+        fscanf(arq, "%d", &c.codCliente);
+        fscanf(arq, " %[^\n]", c.status);
+        
+        inserirInicio(&todoClientes, c);
+    }
+
+    fclose(arq);
+    return todoClientes;
+}
+
+
+
+
+void loginCliente(){
+    char cpf[11];
+    int senha = 0;
+    printf("Digite seu cpf: ");
+    scanf("%s", cpf);
+    printf("Digite sua senha: ");
+    scanf("%d", &senha);
+}
+
   
     
