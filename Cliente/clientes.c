@@ -11,6 +11,21 @@ void liberarLista(noCliente *inicio){
         atual = prox;
     }
 }
+int  verificarCpf(char cpf[]){
+    noCliente *lista = chamarCliente();
+    noCliente *auxiliar = lista;
+    int res = 0;
+    while(auxiliar != NULL){
+        if(strcmp(auxiliar->dados.cpf, cpf) == 0){  
+           res = 1;
+           break;
+        }
+        auxiliar = auxiliar->prox;
+    }
+    liberarLista(lista);
+    return res;
+}
+
 
 void cadastrarCliente(){
     clientes c;
@@ -19,6 +34,7 @@ void cadastrarCliente(){
         printf("Erro ao abrir o arquivo");
         return;
     }
+    
 
     int ctr = 0;
 
@@ -31,6 +47,17 @@ void cadastrarCliente(){
         scanf(" %[^\n]", c.endereco);
         printf("Digite o seu cpf: ");
         scanf(" %[^\n]", c.cpf);
+        if(verificarCpf(c.cpf) == 1){
+            int res = 0;
+            printf("Cpf ja cadastrado, deseja fazer o  login? [0] = Não; [1] Sim");
+            scanf("%d", &res);
+            if(res == 1){
+                fclose(arqClientess);
+                loginCliente();
+                return;
+            }
+            continue;
+        }
         printf("Digite sua senha de acesso: ");
         scanf("%d", &c.senha);
         printf("Digite o código do cliente: ");
@@ -105,7 +132,7 @@ noCliente* chamarCliente(){
     noCliente *todoClientes = NULL;
     clientes c;
    while (fscanf(arq,
-                  "Nome: %[^|] | Email: %[^|] | Endereço: %[^|] | CPF: %[^|] | Status: %[^|] | Senha: %d | Codigo: %d\n",
+                  "Nome: %[^|] | Email: %[^|] | Endereço: %[^|] | CPF: %s | Status: %[^|] | Senha: %d | Codigo: %d\n",
                   c.nome, c.email, c.endereco, c.cpf, c.status, &c.senha, &c.codCliente) == 7) {
         inserirInicio(&todoClientes, c);
     }
