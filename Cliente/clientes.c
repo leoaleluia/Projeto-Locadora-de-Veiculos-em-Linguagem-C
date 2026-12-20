@@ -142,7 +142,7 @@ noCliente* chamarCliente(){
 }
 
 
-int buscarCpf(int senha){
+int buscarSenha(int senha){
     noCliente *cliente = chamarCliente();
     noCliente *aux = cliente;
     int encontrou = 0;
@@ -167,12 +167,11 @@ void loginCliente(){
     scanf("%s", cpf);
     printf("Digite sua senha: ");
     scanf("%d", &senha);
-    if((buscarCpf(senha) == 1)){
+    if((buscarSenha(senha) == 1) && verificarCpf(cpf) == 1){
         printf("achou");
     }else{
-        printf("não existe");
+        printf("cpf ou senha incorretos");
     }
-
 }
 
   

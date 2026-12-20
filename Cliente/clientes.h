@@ -23,6 +23,6 @@ noCliente* criarNo(clientes inicio);
 void inserirInicio(noCliente **inicio, clientes c);
 void cadastrarCliente(); //Acesso cliente
 void loginCliente(); //Acesso cliente -> Acesso: alugar carro / verificar carros/ verificar Status de carro e conta / total de alugueis 
-noCliente* chamarCliente();
+noCliente* chamarCliente(); //retorna a lista e a manipulaçao dela atraves de uma *listaAuxliar para ser usada em determinada função. (verificarcpf)
 int verificarCpf(char cpf[]);
 #endif
