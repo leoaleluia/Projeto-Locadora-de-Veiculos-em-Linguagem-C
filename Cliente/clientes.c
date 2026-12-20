@@ -96,7 +96,7 @@ void listarCliente(){ //acesso autorizado apenas para admin
 
 
 noCliente* chamarCliente(){
-    FILE *arq = fopen("Dados/clientesCadastrados/listaCliente.txt", "r");
+    FILE *arq = fopen("Dados/clientesCadastrados/listaClientes.txt", "r");
     if(arq == NULL){
         printf("erro ao abrir o arquivo");
         return NULL;
@@ -104,14 +104,9 @@ noCliente* chamarCliente(){
 
     noCliente *todoClientes = NULL;
     clientes c;
-    while (fscanf(arq, " %[^\n]", c.nome) != EOF) {
-        fscanf(arq, " %[^\n]", c.email);
-        fscanf(arq, "%d", &c.senha);
-        fscanf(arq, " %[^\n]", c.cpf);
-        fscanf(arq, " %[^\n]", c.endereco);
-        fscanf(arq, "%d", &c.codCliente);
-        fscanf(arq, " %[^\n]", c.status);
-        
+   while (fscanf(arq,
+                  "Nome: %[^|] | Email: %[^|] | Endereço: %[^|] | CPF: %[^|] | Status: %[^|] | Senha: %d | Codigo: %d\n",
+                  c.nome, c.email, c.endereco, c.cpf, c.status, &c.senha, &c.codCliente) == 7) {
         inserirInicio(&todoClientes, c);
     }
 
@@ -120,15 +115,37 @@ noCliente* chamarCliente(){
 }
 
 
+int buscarCpf(char cpf[]){
+    noCliente *cliente = chamarCliente();
+    noCliente *aux = cliente;
+    int encontrou = 0;
+    
+    while (aux != NULL){
 
+        if(strcmp(aux->dados.cpf, cpf) == 0){
+            encontrou = 1;
+            break;
+        }
+        aux = aux->prox;
+    }
+    liberarLista(cliente);
+    
+    return encontrou;
+}
 
 void loginCliente(){
-    char cpf[11];
+    char cpf[6];
     int senha = 0;
     printf("Digite seu cpf: ");
     scanf("%s", cpf);
     printf("Digite sua senha: ");
     scanf("%d", &senha);
+    if((buscarCpf(cpf) == 1)){
+        printf("achou");
+    }else{
+        printf("não existe");
+    }
+
 }
 
   

@@ -19,7 +19,7 @@ typedef struct noCarro{
 }noCarro;
 
 
-noCarro* criaNoc(noCarro *inicio);
+noCarro* criaNoc(carro inicio);
 void inserirInicioc(noCarro **inicio, carro c);
 void cadastrarCarro(); //Acesso ADM
 void listarCarros(); //Acesso ADM/CLIENTE

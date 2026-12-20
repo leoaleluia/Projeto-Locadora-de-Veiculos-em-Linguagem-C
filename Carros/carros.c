@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "carros.h"
 #include <string.h>
 
@@ -85,7 +86,7 @@ void listarCarros(){
     noCarro *todosCarros = NULL;
     while(fscanf(arqCarro,"Nome: %[^|] | Marca: %[^|] | Modelo: %[^|] | Ano: %d | Chassi: %d | Quilometragem: %d | Status: %[^|]\n", c.nome, c.marca, c.modelo, c.ano, c.chassi, c.quilometragem, c.status ) == 7){
 
-        inserirInicioc(todosCarros, c); 
+        inserirInicioc(&todosCarros, c); 
     }
 
     noCarro *novo = todosCarros;

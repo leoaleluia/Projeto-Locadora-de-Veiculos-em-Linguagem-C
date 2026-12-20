@@ -8,7 +8,7 @@ typedef struct clientes{
     char email[TAM];
     char endereco[TAM];
     char status[TAM];
-    char cpf[TAM];
+    char cpf[6];
     int senha;
     int codCliente;
 }clientes;
@@ -19,7 +19,7 @@ typedef struct noCliente{
 }noCliente;
 
 
-noCliente* criarNo(noCliente *inicio);
+noCliente* criarNo(clientes inicio);
 void inserirInicio(noCliente **inicio, clientes c);
 void cadastrarCliente(); //Acesso cliente
 void loginCliente(); //Acesso cliente -> Acesso: alugar carro / verificar carros/ verificar Status de carro e conta / total de alugueis 
