@@ -5,7 +5,9 @@
 #include "../Cliente/clientes.h"
 
 typedef struct clienteLoc{
-    clientes locatorio;
+    char nome[100];
+    char cpf[11];
+    int senha;
     int diaria;
     carro veiculo;
 }clienteLoc;

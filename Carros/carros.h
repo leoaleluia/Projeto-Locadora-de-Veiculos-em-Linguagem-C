@@ -10,6 +10,7 @@ typedef struct carro{
     int chassi;
     int ano;
     int quilometragem;
+    int codReferencia;
 
 }carro;
 

@@ -122,7 +122,7 @@ void listarCliente(){ //acesso autorizado apenas para admin
 }
 
 
-noCliente* chamarCliente(){
+noCliente* chamarCliente(){ //retorna a lista para ser usada em algum ponteiro para a propria lista
     FILE *arq = fopen("Dados/clientesCadastrados/listaClientes.txt", "r");
     if(arq == NULL){
         printf("erro ao abrir o arquivo");
@@ -168,7 +168,7 @@ void loginCliente(){
     printf("Digite sua senha: ");
     scanf("%d", &senha);
     if((buscarSenha(senha) == 1) && verificarCpf(cpf) == 1){
-        printf("achou");
+        printf("Qual das opções vc deseja? Alugar Carro[1]\nVerificar carros disponiveis[2]\nStatus da conta[3]\n ");
     }else{
         printf("cpf ou senha incorretos");
     }
